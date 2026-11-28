@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linkedin-sender-seat-cost | OneGTMLab</title>
+<meta name="description" content="Go CLI that prices a number of LinkedIn sending accounts on the plans of two LinkedIn automation tools: per-user and per-sender rates, bundles and caps. Prices read 25 Oct 2026.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">linkedin-sender-seat-cost</h1>
+<p dir="auto">A small Go command-line calculator for one question from the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/dripify-vs-heyreach">Dripify vs HeyReach</a>:<br>
+what does a given number of LinkedIn sending accounts cost on each plan?</p>
+<p dir="auto">The page explains the billing models: Dripify charges per user, one LinkedIn account per seat, so five reps need five seats;<br>
+HeyReach charges per LinkedIn sender (teammates, VAs and clients are free), drops the per-sender rate from 10 senders, and<br>
+sells Agency bundles of 25 or 50 senders and an Unlimited plan under a fair-use cap of 300 senders. This tool multiplies those<br>
+rates out and ranks every plan that can cover your team.</p>
+<p dir="auto">All prices are the ones that page states, <strong>read 25 Oct 2026 (US dollars)</strong>. Vendors change prices, so check their own pricing<br>
+before you buy. Go 1.21 or later, no dependencies.</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go run <span class="pl-c1">.</span> cost --senders 12 --billing annual
+go run <span class="pl-c1">.</span> cost --senders 5                       <span class="pl-c"><span class="pl-c">#</span> monthly billing is the default</span>
+go run <span class="pl-c1">.</span> teams examples/teams.csv --billing quarterly
+go run <span class="pl-c1">.</span> rates                                  <span class="pl-c"><span class="pl-c">#</span> the per-seat rates the tool uses</span></pre></div>
+<ul dir="auto">
+<li>Billing is <code class="notranslate">monthly</code>, <code class="notranslate">quarterly</code> or <code class="notranslate">annual</code>. The page states a quarterly price for HeyReach only; the tool reports Dripify as<br>
+<code class="notranslate">n/a</code> rather than guess.</li>
+<li>The 12-month column is the monthly equivalent times twelve, so it can differ by a few dollars from a vendor's own yearly total.</li>
+<li>The page says Dripify asks you to contact sales for 10 or more seats; from 10 seats the tool still prints the per-seat rate<br>
+multiplied out and adds that note.</li>
+<li>Above 300 senders no HeyReach plan on the page applies.</li>
+</ul>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go <span class="pl-c1">test</span> ./...</pre></div>
+<p dir="auto">The tests cover each rate the page states, the switch to the 10-to-50 sender rate, the Agency bundles taking over when cheaper,<br>
+the Unlimited cap and the quarterly gap. Team sizes in <code class="notranslate">examples/</code> are made up. Price per seat is one input; email steps, API,<br>
+MCP and webhooks are covered on the page. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/linkedin-sender-seat-cost">github.com/jaizendra-netizen/linkedin-sender-seat-cost</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
